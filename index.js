@@ -3,6 +3,9 @@ import { intro, outro, text, select, spinner } from "@clack/prompts";
 import fs from "fs";
 import path from "path";
 import { execSync } from "child_process";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // 1️⃣ Introduction
 intro("Creating a new Initial App project");
@@ -32,7 +35,11 @@ if (fs.existsSync(projectPath)) {
 // 6️⃣ Create folder
 fs.mkdirSync(projectPath, { recursive: true });
 
-// 7️⃣ Ask to install dependencies
+// 7️⃣ Copy template files
+const templatePath = path.join(__dirname, "templates", "default");
+fs.cpSync(templatePath, projectPath, { recursive: true });
+
+// 8️⃣ Ask to install dependencies
 const installDeps = await select({
   message: "Install dependencies?",
   options: [
@@ -53,7 +60,7 @@ if (installDeps === "yes") {
   }
 }
 
-// 8️⃣ Outro with next steps
+// 9️⃣ Outro with next steps
 outro(
   `Project "${projectName}" has been created at: ${projectPath}
 
